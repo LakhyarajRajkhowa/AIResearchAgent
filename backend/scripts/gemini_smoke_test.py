@@ -1,34 +1,22 @@
 """Manual smoke test for Gemini API connectivity."""
 
-from google import genai
-
-from app.core.config import Settings
+from app.services.llm.gemini_client import GeminiClient
 
 
 def main() -> None:
-    print("Loading application settings...")
-
-    settings = Settings()
-
-    print(f"Using model: {settings.gemini_model}")
     print("Initializing Gemini client...")
 
-    client = genai.Client(
-        api_key=settings.gemini_api_key,
-    )
+    gemini = GeminiClient()
 
+    print(f"Using model: {gemini.settings.gemini_model}")
     print("Sending request to Gemini...")
 
-    response = client.models.generate_content(
-        model=settings.gemini_model,
-        contents="Explain what an API is in two sentences.",
+    response = gemini.generate_text(
+        "Explain what an API is in two sentences."
     )
 
-    if not response.text:
-        raise RuntimeError("Gemini returned an empty response.")
-
     print("\nGemini response:")
-    print(response.text)
+    print(response)
 
 
 if __name__ == "__main__":

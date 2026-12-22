@@ -21,4 +21,4 @@ def test_settings_use_default_gemini_model(monkeypatch) -> None:
 
     settings = Settings()
 
-    assert settings.gemini_model == "gemini-2.5-flash"
+    assert settings.gemini_model == "gemini-3.5-flash-lite"
