@@ -3,6 +3,8 @@
 from google import genai
 from google.genai.errors import APIError
 
+from app.services.llm.provider import LLMProvider
+
 from app.core.config import Settings
 from app.services.llm.errors import (
     LLMAuthenticationError,
@@ -16,7 +18,7 @@ from app.services.llm.errors import (
 import time
 import httpx
 
-class GeminiClient:
+class GeminiClient(LLMProvider):
     """Handles communication with the Gemini API."""
 
     def __init__(self, settings: Settings | None = None) -> None:

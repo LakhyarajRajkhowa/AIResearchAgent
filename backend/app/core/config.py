@@ -13,6 +13,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 class Settings(BaseSettings):
     """Application settings loaded from environment variables or .env."""
 
+    llm_provider: str = "gemini"
+
     gemini_api_key: str | None = None
     gemini_model: str = "gemini-3.5-flash-lite"
     gemini_max_retries: int = 3

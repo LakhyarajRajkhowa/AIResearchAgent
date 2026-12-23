@@ -10,6 +10,7 @@ def test_settings_load_all_gemini_configuration_from_environment(monkeypatch) ->
     monkeypatch.setenv("GEMINI_RETRY_BASE_DELAY", "0.5")
     monkeypatch.setenv("GEMINI_RETRY_MAX_DELAY", "4.0")
     monkeypatch.setenv("GEMINI_TIMEOUT", "30")
+    monkeypatch.setenv("LLM_PROVIDER", "gemini")
 
     settings = Settings(_env_file=None)
 
@@ -19,6 +20,7 @@ def test_settings_load_all_gemini_configuration_from_environment(monkeypatch) ->
     assert settings.gemini_retry_base_delay == 0.5
     assert settings.gemini_retry_max_delay == 4.0
     assert settings.gemini_timeout == 30.0
+    assert settings.llm_provider == "gemini"
 
 
 def test_settings_use_default_gemini_configuration(monkeypatch) -> None:
@@ -35,6 +37,7 @@ def test_settings_use_default_gemini_configuration(monkeypatch) -> None:
     # Disable .env explicitly so a developer's local values cannot affect defaults.
     settings = Settings(_env_file=None)
 
+    assert settings.llm_provider == "gemini"
     assert settings.gemini_api_key is None
     assert settings.gemini_model == "gemini-3.5-flash-lite"
     assert settings.gemini_max_retries == 3
