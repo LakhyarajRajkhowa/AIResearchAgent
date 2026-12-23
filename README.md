@@ -2,7 +2,7 @@
 
 An autonomous, evidence-driven research assistant for technical and academic research.
 
-**Status:** Phase 1.1 complete — Gemini API integration, reusable client, reliability handling, and verification are implemented. Research planning and the remaining Phase 1 capabilities are still in progress.
+**Status:** Phase 1.2 complete — Gemini integration, reliability handling, verification, and the LLM provider abstraction are implemented. Research planning remains in progress.
 
 ## Aim
 
@@ -29,6 +29,16 @@ Turn complex research questions into structured plans, discover relevant web and
 - Manual smoke test for verifying real Gemini API connectivity.
 
 The local `.env` file contains the API key and must never be committed. See [`.env.example`](.env.example) for the supported configuration variables.
+
+### Phase 1.2 — LLM provider abstraction
+
+- Provider-neutral `LLMProvider` interface defined with Python `Protocol`.
+- Existing `GeminiClient` adapted to satisfy the common provider contract.
+- Configurable provider selection through the `LLM_PROVIDER` setting, defaulting to `gemini`.
+- LLM provider factory creates the configured implementation and rejects unsupported provider names.
+- Automated tests cover interface compatibility, provider creation, provider-name normalization, unsupported providers, and default settings.
+
+The planner and future workflow components can depend on `LLMProvider` rather than a specific vendor SDK. Gemini is the only implemented provider at this stage; additional providers can be added behind the same interface.
 
 ## Initial scope
 
@@ -67,7 +77,7 @@ LangGraph will coordinate workflow state and transitions. Research logic stays i
 ## Planned stack
 
 - Python, FastAPI, Pydantic
-- Google Gemini API (model configurable)
+- LLM provider interface and factory; Google Gemini API as the current implementation (model configurable)
 - LangGraph for workflow orchestration
 - Web search adapter, arXiv API, Semantic Scholar
 - BeautifulSoup and PyMuPDF for document extraction
@@ -130,7 +140,7 @@ Add your Gemini API key to the repository-root `.env` file before running the Ge
 | Phase | Deliverable |
 |---|---|
 | 0 | Project foundation, configuration, FastAPI, tests |
-| 1 | Gemini integration and validated research planner (Phase 1.1 Gemini integration complete) |
+| 1 | Gemini integration and validated research planner (Phases 1.1 and 1.2 complete; planning remains) |
 | 2 | Web and academic search |
 | 3 | HTML/PDF document ingestion |
 | 4 | Embeddings, vector storage and RAG |
