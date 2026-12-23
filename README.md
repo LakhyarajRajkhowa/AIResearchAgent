@@ -2,11 +2,33 @@
 
 An autonomous, evidence-driven research assistant for technical and academic research.
 
-**Status:** Phase 0 — project foundation. This repository currently contains the initial backend scaffold; research capabilities will be implemented incrementally.
+**Status:** Phase 1.1 complete — Gemini API integration, reusable client, reliability handling, and verification are implemented. Research planning and the remaining Phase 1 capabilities are still in progress.
 
 ## Aim
 
 Turn complex research questions into structured plans, discover relevant web and academic sources, process documents, analyze evidence, verify claims, and generate reports with traceable citations.
+
+## Current implementation
+
+### Phase 0 — Project foundation
+
+- FastAPI application scaffold and health endpoint.
+- Environment-based application settings.
+- Initial automated tests.
+
+### Phase 1.1 — Gemini API integration
+
+- Configurable Gemini model and API key loaded from the repository-root `.env` file.
+- Google GenAI SDK connectivity smoke test.
+- Reusable `GeminiClient` service for text generation.
+- Application-level LLM exception types and mapping of Gemini API errors.
+- Retry handling for rate limits, temporary service failures, and request timeouts.
+- Exponential backoff with configurable retry count, base delay, and maximum delay.
+- Configurable request timeout and explicit handling of empty prompts and empty responses.
+- Automated tests covering configuration loading, client initialization, prompt submission, response extraction, error mapping, retries, backoff, and timeout configuration.
+- Manual smoke test for verifying real Gemini API connectivity.
+
+The local `.env` file contains the API key and must never be committed. See [`.env.example`](.env.example) for the supported configuration variables.
 
 ## Initial scope
 
@@ -101,14 +123,14 @@ On macOS/Linux, create the environment with `python3 -m venv .venv` and activate
 - API docs: http://127.0.0.1:8000/docs
 - Tests (from `backend/`): `pytest`
 
-Add a Gemini API key to the root `.env` file when Phase 1 LLM integration begins. Never commit real credentials.
+Add your Gemini API key to the repository-root `.env` file before running the Gemini smoke test or using the Gemini client. Keep `.env` out of version control; never commit real credentials.
 
 ## Roadmap
 
 | Phase | Deliverable |
 |---|---|
 | 0 | Project foundation, configuration, FastAPI, tests |
-| 1 | Gemini integration and validated research planner |
+| 1 | Gemini integration and validated research planner (Phase 1.1 Gemini integration complete) |
 | 2 | Web and academic search |
 | 3 | HTML/PDF document ingestion |
 | 4 | Embeddings, vector storage and RAG |
