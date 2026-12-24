@@ -2,7 +2,7 @@
 
 An autonomous, evidence-driven research assistant for technical and academic research.
 
-**Status:** Phase 1.2 complete — Gemini integration, reliability handling, verification, and the LLM provider abstraction are implemented. Research planning remains in progress.
+**Status:** Phase 1.3 complete — Gemini integration, provider abstraction, and validated Pydantic research-plan schemas are implemented. Gemini-powered research planning is the next step.
 
 ## Aim
 
@@ -40,13 +40,26 @@ The local `.env` file contains the API key and must never be committed. See [`.e
 
 The planner and future workflow components can depend on `LLMProvider` rather than a specific vendor SDK. Gemini is the only implemented provider at this stage; additional providers can be added behind the same interface.
 
+### Phase 1.3 — Pydantic research-plan schemas
+
+- `ResearchSubtask` model defines individual research tasks with UUIDs, titles, descriptions, statuses, and dependencies.
+- `ResearchSubtaskStatus` enum defines the pending, in-progress, completed, and failed states.
+- `ResearchPlan` model represents the original research question, plan title, objective, subtasks, and UTC creation timestamp.
+- Field validators reject empty or whitespace-only text.
+- Relationship validation enforces unique subtask IDs, valid dependency references, no duplicate dependencies, and no self-dependencies.
+- Depth-first search detects circular dependencies in the subtask dependency graph.
+- Pydantic JSON serialization, deserialization, and JSON Schema generation are supported.
+- Automated tests cover model creation, defaults, validation, dependency graphs, serialization round-trips, and schema generation.
+
+These schemas define the structured output expected from the future research planner. They validate the plan's structure before it is passed into the research workflow.
+
 ## Initial scope
 
 Computer science, AI/ML, software engineering, programming languages, frameworks, technical documentation, and academic papers.
 
 ## Planned workflow
 
-1. Plan research tasks from a user question.
+1. Generate a validated research plan from a user question.
 2. Search the web and academic indexes.
 3. Read webpages and PDFs while preserving source metadata.
 4. Chunk and index documents for retrieval.
@@ -121,9 +134,9 @@ Requires Python 3.11+.
 ```powershell
 cd backend
 py -3.11 -m venv .venv
-.venv\Scripts\Activate.ps1
+.venv\\Scripts\\Activate.ps1
 pip install -r requirements-dev.txt
-Copy-Item ..\.env.example ..\.env
+Copy-Item ..\\.env.example ..\\.env
 uvicorn app.main:app --reload
 ```
 
@@ -140,7 +153,7 @@ Add your Gemini API key to the repository-root `.env` file before running the Ge
 | Phase | Deliverable |
 |---|---|
 | 0 | Project foundation, configuration, FastAPI, tests |
-| 1 | Gemini integration and validated research planner (Phases 1.1 and 1.2 complete; planning remains) |
+| 1 | Gemini integration and validated research planner (Phases 1.1, 1.2, and 1.3 complete; Gemini planner implementation remains) |
 | 2 | Web and academic search |
 | 3 | HTML/PDF document ingestion |
 | 4 | Embeddings, vector storage and RAG |
